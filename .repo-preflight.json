@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "kind": "repo-preflight-disposition",
+  "identity": "github.com/jchidley/celnav",
+  "decision": "no-change-required",
+  "reviewedCommit": "0eb1512c2b36de4434883fcd15452f6cb4ce895e",
+  "operation": "inspect",
+  "files": {
+    "README.md": "0c67cfa336b0b705126863f41a436df0129ded30b998f1d192bf3b90807c13e6"
+  },
+  "profileId": "4e2f946311539a962f68da645c3a22ac068d8be0022fc08f8ed3cae14331fcc2",
+  "reviewer": "controller-pi-session-01a07795-640e-7529-b8bf-bbdc58622b3e",
+  "summary": "Current reviewed guidance scope requires no repository-local change.",
+  "evidenceSummary": [
+    "Retain no-local-surface: 57-entry tree and full README describe independent Skyfield truth generation, browser scaffold and optional Rust experiment, with explicit reference-data/licence limitations. AI-generated provenance is not an active instruction generator. Download/install/browser examples were inspected, not adopted or run; no navigation correctness claim.",
+    "Account-wide rollout identity, source scope, disposition, and validation evidence were reconciled."
+  ],
+  "limitations": [
+    "Prior semantic findings retained as historical evidence, not independently re-certified by this verification pass."
+  ],
+  "recordedAt": "2026-09-06T22:49:05.112Z",
+  "publicationApproved": false
+}
