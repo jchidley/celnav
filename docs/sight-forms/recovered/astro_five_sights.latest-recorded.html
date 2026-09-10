@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Astro Navigation — Five Consecutive Sights</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #111; margin: 2.2mm; }
+  h1 { font-size: 13pt; margin: 0 0 1.2mm; text-align: center; }
+  h2 { font-size: 8.3pt; margin: .9mm 0 .4mm; border-bottom: 1px solid #000; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-bottom: .75mm; }
+  th, td { border: .85px solid #111; padding: .48mm .35mm; font-size: 6.25pt; vertical-align: middle; }
+  th { background: #eee; font-weight: 700; text-align: center; }
+  td.label { background: #f6f6f6; font-weight: 700; }
+  .units { font-size: 5.2pt; font-weight: 400; display: block; line-height: .9; }
+  .blank { height: 6.3mm; }
+  .top td { height: 6.1mm; font-size: 6.5pt; }
+  .small th, .small td { font-size: 6.05pt; padding: .42mm .3mm; }
+  .tiny th, .tiny td { font-size: 5.75pt; padding: .35mm .24mm; }
+  .summary { font-weight: 800; font-size: 7.1pt !important; background: #fffbe8; }
+  .note { font-size: 5.6pt; margin-top: -.25mm; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+  <h1>Astro Navigation — Five Consecutive Sights</h1>
+
+  <h2>Common details</h2>
+  <table class="top">
+    <tr>
+      <td class="label">Date <span class="units">dd mmm yy</span></td><td></td>
+      <td class="label">Body</td><td></td>
+      <td class="label">Local time zone <span class="units">e.g. GMT +7</span></td><td></td>
+      <td class="label">DR latitude <span class="units">ddd mm.m N/S</span></td><td></td>
+      <td class="label">DR longitude <span class="units">ddd mm.m E/W</span></td><td></td>
+    </tr>
+    <tr>
+      <td class="label">Height of eye</td><td></td>
+      <td class="label">Dip correction</td><td></td>
+      <td class="label">Index error</td><td></td>
+      <td class="label">Index correction</td><td></td>
+      <td class="label">Total correction</td><td></td>
+    </tr>
+  </table>
+
+  <h2>Observation data / GHA, Dec, AP and altitude reduction</h2>
+  <table class="small">
+    <tr>
+      <th style="width:2.8%">#</th>
+      <th>Local time<br><span class="units">hh:mm:ss</span></th>
+      <th>GMT time<br><span class="units">hh:mm:ss</span></th>
+      <th>GHA hour</th>
+      <th>GHA inc.<br><span class="units">deg min.m</span></th>
+      <th>v/d corr.</th>
+      <th class="summary">GHA</th>
+      <th>Dec hour</th>
+      <th>d value</th>
+      <th>d corr.</th>
+      <th class="summary">Dec</th>
+      <th>DR Lat</th>
+      <th>DR Lon</th>
+      <th class="summary">LHA full</th>
+      <th class="summary">LHA</th>
+      <th>AP Lat</th>
+      <th class="summary">AP Lon</th>
+      <th>Hs</th>
+      <th>Total corr.</th>
+      <th>App. alt.</th>
+      <th>Alt corr.</th>
+      <th class="summary">Ho</th>
+    </tr>
+    <tr class="blank"><td class="center">1</td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td class="summary"></td><td class="summary"></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td></tr>
+    <tr class="blank"><td class="center">2</td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td class="summary"></td><td class="summary"></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td></tr>
+    <tr class="blank"><td class="center">3</td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td class="summary"></td><td class="summary"></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td></tr>
+    <tr class="blank"><td class="center">4</td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td class="summary"></td><td class="summary"></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td></tr>
+    <tr class="blank"><td class="center">5</td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td class="summary"></td><td class="summary"></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td></tr>
+  </table>
+
+  <h2>Sight reduction / Pub. 229 working</h2>
+  <table class="tiny">
+    <tr>
+      <th style="width:2.8%">#</th>
+      <th>AP Lat</th>
+      <th>AP Lon</th>
+      <th>GHA</th>
+      <th>Dec</th>
+      <th>LHA</th>
+      <th>Ho</th>
+      <th>Hc dec deg.<br><span class="units">tabular Hc</span></th>
+      <th>Hc d value</th>
+      <th>Hc dec mins<br><span class="units">corr.</span></th>
+      <th class="summary">Hc</th>
+      <th>Z value</th>
+      <th>Z change</th>
+      <th>Z corr.</th>
+      <th>Zn conversion</th>
+      <th class="summary">Az / Zn</th>
+      <th class="summary">Intercept<br><span class="units">T/A, nm</span></th>
+    </tr>
+    <tr class="blank"><td class="center">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td><td class="summary"></td></tr>
+    <tr class="blank"><td class="center">2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td><td class="summary"></td></tr>
+    <tr class="blank"><td class="center">3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td><td class="summary"></td></tr>
+    <tr class="blank"><td class="center">4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td><td class="summary"></td></tr>
+    <tr class="blank"><td class="center">5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="summary"></td><td></td><td></td><td></td><td></td><td class="summary"></td><td class="summary"></td></tr>
+  </table>
+
+  <p class="note">Summary/output boxes are bold. Observation method: GHA = GHA hour + GHA increment (+ v corr. where used); Dec = Dec hour + d corr.; LHA full uses GHA and DR longitude, LHA is rounded to whole degree, AP lat is rounded DR lat, AP lon adjusted from DR lon by the LHA rounding difference. Reduction method follows Pub. 229: use AP Lat, AP Lon, GHA, Dec, LHA and Ho; take tabular Hc/d/Z, apply declination-minute correction to Hc, apply Z correction/conversion, then Intercept = Ho − Hc.</p>
+</body>
+</html>

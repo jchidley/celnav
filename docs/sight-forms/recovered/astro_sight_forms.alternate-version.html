@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Astro Navigation Sight Forms</title>
+<style>
+  @page five { size: A4 landscape; margin: 9mm; }
+  @page noon { size: A4 portrait; margin: 10mm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #111; margin: 0; }
+  .five { page: five; page-break-after: always; }
+  .noon { page: noon; }
+  h1 { font-size: 18pt; margin: 0 0 5mm; text-align: center; }
+  h2 { font-size: 11pt; margin: 3.5mm 0 1.5mm; border-bottom: 1.5px solid #000; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-bottom: 2.6mm; }
+  th, td { border: 1.2px solid #111; padding: 1.8mm 1.4mm; font-size: 8.8pt; vertical-align: middle; }
+  th { background: #eee; font-weight: 700; text-align: center; }
+  td.label { background: #f6f6f6; font-weight: 700; }
+  .units { font-size: 7.2pt; font-weight: 400; display: block; line-height: 1.05; }
+  .blank { height: 10.5mm; }
+  .tall { height: 13mm; }
+  .compact th, .compact td { font-size: 8.2pt; padding: 1.45mm 1mm; }
+  .tiny th, .tiny td { font-size: 7.7pt; padding: 1.35mm .8mm; }
+  .note { font-size: 7.5pt; margin-top: -1mm; }
+  .center { text-align: center; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+</style>
+</head>
+<body>
+
+<section class="five">
+  <h1>Astro Navigation — Five Consecutive Sights</h1>
+
+  <h2>Common details</h2>
+  <table>
+    <tr>
+      <td class="label">Date <span class="units">dd mmm yy</span></td><td></td>
+      <td class="label">Body</td><td></td>
+      <td class="label">Height of eye</td><td></td>
+      <td class="label">Total correction <span class="units">index + dip, minutes</span></td><td></td>
+    </tr>
+    <tr>
+      <td class="label">DR latitude <span class="units">ddd mm.m N/S</span></td><td></td>
+      <td class="label">DR longitude <span class="units">ddd mm.m E/W</span></td><td></td>
+      <td class="label">Middle time <span class="units">hh:mm:ss</span></td><td></td>
+      <td class="label">Assumed latitude <span class="units">degrees + N/S</span></td><td></td>
+    </tr>
+    <tr>
+      <td class="label">Index error</td><td></td>
+      <td class="label">Index correction <span class="units">minutes +/−</span></td><td></td>
+      <td class="label">Dip correction <span class="units">minutes</span></td><td></td>
+      <td class="label">Assumed longitude <span class="units">ddd mm.m E/W</span></td><td></td>
+    </tr>
+  </table>
+
+  <h2>LHA calculation for each sight</h2>
+  <table class="compact">
+    <tr>
+      <th style="width:4%">#</th>
+      <th>Time<br><span class="units">hh:mm:ss</span></th>
+      <th>GHA hour value</th>
+      <th>Increment / correction<br><span class="units">mins/sec</span></th>
+      <th>Total GHA</th>
+      <th>Assumed longitude<br><span class="units">ddd mm.m E/W</span></th>
+      <th>LHA</th>
+    </tr>
+    <tr class="blank"><td class="center">1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Sextant observations and altitude reduction</h2>
+  <table class="compact">
+    <tr>
+      <th style="width:4%">#</th>
+      <th>Hs</th>
+      <th>Total corr.<br><span class="units">index + dip</span></th>
+      <th>Apparent alt.</th>
+      <th>Altitude corr.<br><span class="units">body/alt</span></th>
+      <th>Ho</th>
+      <th>Hc</th>
+      <th>Intercept<br><span class="units">T/A, nm</span></th>
+    </tr>
+    <tr class="blank"><td class="center">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Hc calculation working</h2>
+  <table class="tiny">
+    <tr>
+      <th style="width:4%">#</th>
+      <th>LHA</th>
+      <th>LAT</th>
+      <th>d</th>
+      <th>Dec</th>
+      <th>Z</th>
+      <th>Zn</th>
+      <th>d diff.</th>
+      <th>Hc</th>
+      <th>Notes</th>
+    </tr>
+    <tr class="blank"><td class="center">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <p class="note">Position format: lat/long ddd mm.m; time hh:mm:ss; date dd mmm yy. Intercept = Ho − Hc: positive Toward, negative Away.</p>
+</section>
+
+<section class="noon">
+  <h1>Astro Navigation — Noon Sight</h1>
+
+  <h2>Common details</h2>
+  <table>
+    <tr>
+      <td class="label">Date <span class="units">dd mmm yy</span></td><td></td>
+      <td class="label">Body</td><td>Sun</td>
+      <td class="label">LAN / sight time <span class="units">hh:mm:ss</span></td><td></td>
+    </tr>
+    <tr>
+      <td class="label">DR latitude <span class="units">ddd mm.m N/S</span></td><td></td>
+      <td class="label">DR longitude <span class="units">ddd mm.m E/W</span></td><td></td>
+      <td class="label">Height of eye</td><td></td>
+    </tr>
+    <tr>
+      <td class="label">Index error</td><td></td>
+      <td class="label">Index correction <span class="units">minutes +/−</span></td><td></td>
+      <td class="label">Dip correction <span class="units">minutes</span></td><td></td>
+    </tr>
+    <tr>
+      <td class="label">Total correction <span class="units">index + dip, minutes</span></td><td></td>
+      <td class="label">Assumed / DR longitude</td><td></td>
+      <td class="label">Notes</td><td></td>
+    </tr>
+  </table>
+
+  <div class="two-col">
+    <div>
+      <h2>Meridian altitude reduction</h2>
+      <table>
+        <tr><td class="label">Observed Hs</td><td></td></tr>
+        <tr><td class="label">Total correction <span class="units">index + dip</span></td><td></td></tr>
+        <tr><td class="label">Apparent altitude</td><td></td></tr>
+        <tr><td class="label">Altitude correction <span class="units">body/alt, LL/UL as applicable</span></td><td></td></tr>
+        <tr><td class="label">Observed altitude Ho</td><td></td></tr>
+        <tr><td class="label">Zenith distance ZD = 90° − Ho</td><td></td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Almanac / longitude working</h2>
+      <table>
+        <tr><td class="label">Watch time</td><td></td></tr>
+        <tr><td class="label">Correction</td><td></td></tr>
+        <tr><td class="label">GMT</td><td></td></tr>
+        <tr><td class="label">GHA hour value</td><td></td></tr>
+        <tr><td class="label">Increment / correction <span class="units">mins/sec</span></td><td></td></tr>
+        <tr><td class="label">Total GHA</td><td></td></tr>
+        <tr><td class="label">Longitude from LAN</td><td></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>Declination and latitude</h2>
+  <table>
+    <tr>
+      <th>Dec hour value</th>
+      <th>d</th>
+      <th>d correction / diff.</th>
+      <th>Corrected Dec</th>
+      <th>Same / contrary name?</th>
+      <th>Latitude result</th>
+    </tr>
+    <tr class="tall"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Optional bracket observations around noon</h2>
+  <table class="compact">
+    <tr><th>#</th><th>Time<br><span class="units">hh:mm:ss</span></th><th>Hs</th><th>Rising / falling</th><th>Notes</th></tr>
+    <tr class="blank"><td class="center">1</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">2</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="blank"><td class="center">3</td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <p class="note">Position format: lat/long ddd mm.m; time hh:mm:ss; date dd mmm yy.</p>
+</section>
+
+</body>
+</html>
