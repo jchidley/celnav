@@ -2,7 +2,7 @@
 
 This reference describes the local data used by the project. It does not describe celestial-navigation reduction rules; those will be specified alongside the shared calculation tests.
 
-Run `./download-assets.sh` from the repository root to obtain or refresh the assets. They remain ignored by Git because they are large, third-party, or both. Run `./verify-assets.sh` to validate the local installation.
+Use the [setup and verification guide](development-environment.md) to obtain, refresh, and check the local assets. They remain ignored by Git because they are large, third-party, or both.
 
 ## Skyfield reference data
 

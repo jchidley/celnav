@@ -1,50 +1,40 @@
-# Set up the development environment
+# Set up and verify the development environment
 
-Use this how-to to prepare a WSL/Debian machine for this repository. Work under Linux home storage such as `~/src/celnav`, not `/mnt/c`.
+Start in the repository root on WSL/Debian (for this checkout, `~/git/celnav`). Keep the checkout on Linux storage under `~/git`, not `/mnt/c`. Run the commands below from the repository root.
 
-## Required command-line tools
+## Prerequisites
 
-Install or make available:
+- Bash, curl and Perl for downloading and preparing the local assets.
+- `uv` for the Skyfield environment, which uses Python 3.14 or newer.
+- Node.js with npm for the browser app (Node.js 24 works with the locked dependencies).
+- Rust, Cargo and rustup for the ANISE smoke test and WASM build.
+- Poppler (`pdfinfo` and `pdftotext`) for the HO 229 PDF checks, and ripgrep (`rg`) for the Xaxero check. On Debian:
 
-- `uv` for the Skyfield reference environment;
-- Node.js and npm for the browser app;
-- Rust, Cargo, and rustup for ANISE;
-- Poppler utilities (`pdfinfo` and `pdftotext`) for validating the local HO 229 PDFs.
+  ```bash
+  sudo apt install poppler-utils ripgrep
+  ```
 
-On Debian, the only system package normally needed for the final item is:
-
-```bash
-sudo apt install poppler-utils
-```
-
-## Install project dependencies and data
+## Install project dependencies and test runtimes
 
 ```bash
-cd ~/src/celnav
+uv --directory reference-python sync
+npm --prefix celnav-browser ci
+npm --prefix celnav-browser exec -- playwright install chromium
 
-cd reference-python && uv sync && cd ..
-cd celnav-browser && npm install && npx playwright install chromium && cd ..
-cd celnav-rs && cargo fetch && cd ..
-
-./download-assets.sh
-./verify-assets.sh
-```
-
-Playwright Chromium is a local Linux browser runtime used by the end-to-end test. It is needed even if you normally browse with a Windows browser.
-
-## Optional Rust/WASM experiment
-
-The Rust WebAssembly target is installed with:
-
-```bash
+rustup component add rustfmt clippy
 rustup target add wasm32-unknown-unknown
+cargo install --locked wasm-bindgen-cli --version 0.2.126
 ```
 
-The repository also requires `wasm-bindgen` CLI at the Rust dependency version. Build the browser wrapper with:
+Playwright uses local Linux Chromium even if you normally browse with a Windows browser. The `wasm-bindgen` CLI must match the `wasm-bindgen` version in [`celnav-rs/Cargo.lock`](../celnav-rs/Cargo.lock). The full verifier runs `npm run test:e2e`, which builds Rust/WASM before starting Chromium; the WASM toolchain is optional only if you skip that verification.
+
+## Download and verify local assets
+
+The downloads stay outside Git. The Xaxero snapshot is a local comparator, not code to copy into the project; see the [licence and data notes](reference-data.md#xaxero-local-reference-capture).
 
 ```bash
-cd celnav-rs
-./build-wasm.sh
+bash download-assets.sh
+bash verify-assets.sh
 ```
 
-The wrapper builds and loads in Chromium, but it does not yet load BSP kernels in the browser or perform navigation calculations.
+The verifier checks the local assets, runs Python and native Rust checks, builds and tests the TypeScript app, and runs the two Chromium smoke tests: loading the generated WASM probe and starting the local Xaxero capture without external requests. A successful run ends with `Asset and backend checks passed for <checkout>`. This is not validation of navigation calculations; see [development status](development-status.md).

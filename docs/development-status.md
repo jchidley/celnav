@@ -4,7 +4,7 @@ This page states the current implementation boundary. It is deliberately conserv
 
 ## Skyfield reference: usable for test generation
 
-`reference-python/skyfield_reference.py` loads DE440s and fresh IERS data, and produces apparent body positions, geometric topocentric altitude, azimuth, GHA, and declination.
+`reference-python/skyfield_reference.py` loads DE440s and uses IERS data without falling back to Skyfield's built-in historical table. It produces apparent body positions, geometric topocentric altitude, azimuth, GHA, and declination. The [asset downloader](reference-data.md) refreshes the IERS file after 30 days.
 
 Still needed before calling it a nautical-almanac oracle:
 
@@ -19,11 +19,11 @@ Still needed before calling it a nautical-almanac oracle:
 
 Astronomy Engine is appropriate for a compact training/browser calculator. Its stated angular target is about one arcminute, so it must be compared against Skyfield—not treated as a high-precision JPL/SPK implementation.
 
-## Rust/ANISE: native kernel experiment only
+## Rust/ANISE: native kernel smoke test and browser WASM probe
 
-`celnav-rs/` proves that ANISE can load the downloaded JPL SPK, Earth BPC, and converted planetary constants. No body-to-observer navigation calculation has been implemented.
+The native executable loads the downloaded JPL SPK, Earth BPC, and converted planetary constants. Separately, a Playwright test initializes the generated WASM module in Chromium and checks its capability message; it does not load kernels. See the [Rust README](../celnav-rs/README.md) for why the native kernel path does not carry over to the browser.
 
-The `wasm32-unknown-unknown` Rust target and `wasm-bindgen` CLI are installed. ANISE now builds for it because the project disables ANISE’s default native HTTP/TLS `metaload` feature. A Playwright test loads the generated WASM module in Chromium. The remaining browser design gap is deliberate: a browser cannot use the native filesystem/memory-mapped kernel path, so it needs a safe fetched-byte or user-file kernel-loading API before it can calculate navigation results.
+Still needed: a documented time-scale, apparent-place, topocentric, and refraction pipeline, and a browser API that accepts fetched bytes or user-provided kernel files. Rust is not a Skyfield replacement.
 
 ## Xaxero: comparator, not a dependency
 

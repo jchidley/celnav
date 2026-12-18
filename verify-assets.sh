@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-BASE="${1:-$HOME/src/celnav}"
+BASE="${1:-$(dirname -- "${BASH_SOURCE[0]}")}"
+BASE="$(CDPATH='' cd -- "$BASE" && pwd)"
 fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 require_file() { test -s "$BASE/$1" || fail "missing or empty: $1"; }
 
@@ -39,6 +40,11 @@ for path in \
 done
 if rg -q 'src="https?://' "$BASE/third_party/xaxero/cnavj-local.html"; then
   fail 'Xaxero local copy still has an external executable script'
+else
+  case $? in
+    1) ;; # No match.
+    *) fail 'Could not check the Xaxero local copy for external executable scripts (requires ripgrep)' ;;
+  esac
 fi
 
 uv --directory "$BASE/reference-python" run ruff check .

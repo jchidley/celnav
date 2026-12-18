@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-BASE="${1:-$HOME/src/celnav}"
+BASE="${1:-$(dirname -- "${BASH_SOURCE[0]}")}"
+BASE="$(CDPATH='' cd -- "$BASE" && pwd)"
 mkdir -p "$BASE/data"/{ephemeris,skyfield,stars,rust-kernels} "$BASE/docs/ho229" "$BASE/third_party/xaxero"/{assets,icons}
 
 printf 'Downloading Skyfield/JPL and time-scale data into %s/data\n' "$BASE"

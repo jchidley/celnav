@@ -1,21 +1,18 @@
 # Browser app scaffold
 
-This Vite/React/TypeScript project is the future browser celestial-navigation calculator. It currently proves that Astronomy Engine loads and that the production build works; it does not yet implement sight reduction.
+This Vite/React/TypeScript scaffold does not implement sight reduction. After installing the browser dependencies as described in the [setup and verification guide](../docs/development-environment.md), run from the repository root:
 
 ```bash
-npm install
-npm run dev
-npm run build
-npm test
-npm run test:e2e
+npm --prefix celnav-browser run dev
 ```
 
-The first `npm run test:e2e` requires the Playwright Chromium download:
+Open the local URL Vite prints to see the starter page. For local checks, run:
 
 ```bash
-npx playwright install chromium
+npm --prefix celnav-browser run build
+npm --prefix celnav-browser test
 ```
 
-The browser route uses Astronomy Engine for compact local calculations and must be validated against the Skyfield reference corpus before it is relied upon.
+The unit smoke test checks that Astronomy Engine loads. The setup guide covers the separate Chromium tests and their local asset and Rust/WASM prerequisites.
 
 For scope and known limits, see [`../docs/development-status.md`](../docs/development-status.md).

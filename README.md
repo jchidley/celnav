@@ -6,9 +6,9 @@ This repository is organised around three independent references:
 
 - **Skyfield/JPL** in `reference-python/` as the high-precision truth generator.
 - **TypeScript + Astronomy Engine** in `celnav-browser/` as the practical browser app route.
-- **Rust** in `celnav-rs/` as an optional later experiment.
+- **Rust** in `celnav-rs/` as an optional ANISE and WebAssembly experiment.
 
-Large data files are downloaded locally and are intentionally not committed. See [environment setup](docs/development-environment.md), [reference data](docs/reference-data.md), and [development status](docs/development-status.md).
+Large data files are downloaded locally and are intentionally not committed. See the [documentation index](docs/index.md) for setup, reference data, implementation status, and the recovered sight forms.
 
 ## Layout
 
@@ -26,15 +26,9 @@ third_party/xaxero/   Local Xaxero HTML snapshots; ignored pending licence/sourc
 
 ## Download local reference assets
 
-From WSL/Debian:
+The Xaxero capture is a readable reference snapshot, not a dependency or a redistributable part of this MIT/Apache-licensed project. Its page claims GPLv3 but its footer says “All rights reserved” and no standalone source repository or licence file was found. Do not copy its code into this project without resolving that conflict with Xaxero.
 
-```bash
-cd ~/src/celnav
-./download-assets.sh
-./verify-assets.sh
-```
-
-This downloads:
+Follow the [WSL/Debian setup and verification guide](docs/development-environment.md) from the repository root. The asset download includes:
 
 - `de440s.bsp` to `data/ephemeris/` for Skyfield; about 32 MB.
 - IERS `finals2000A.all` to `data/skyfield/`, for UTC/UT1/TT handling; it is refreshed after 30 days.
@@ -43,13 +37,12 @@ This downloads:
 - Xaxero reference HTML, its executable browser dependencies, manifest, icons, and logo to `third_party/xaxero/`. `cnavj-local.html` is rewritten to use the saved JavaScript and works without network access (with system-font fallbacks).
 - NAIF/ANISE Rust support kernels to `data/rust-kernels/`: Earth orientation (`.bpc`), leap seconds (`.tls`), and DE440-aligned frame/GM text kernels (`.tpc`).
 
-The Xaxero capture is a readable reference snapshot, not a dependency or a redistributable part of this MIT/Apache-licensed project. Its page claims GPLv3 but its footer says “All rights reserved” and no standalone source repository or licence file was found. Do not copy its code into this project without resolving that conflict with Xaxero.
-
 ## Skyfield reference
 
+After downloading the local assets, run from the repository root:
+
 ```bash
-cd reference-python
-uv run python skyfield_reference.py \
+uv --directory reference-python run python skyfield_reference.py \
   --utc 2026-07-10T12:00:00Z \
   --body sun \
   --lat 20 \
@@ -60,23 +53,11 @@ Output includes GHA, declination, **geometric** computed altitude, and true azim
 
 ## Browser app
 
-```bash
-cd celnav-browser
-npm install
-npm run check
-npm run dev
-```
-
-The browser app uses `astronomy-engine` and should be validated against Skyfield-generated test cases. It is currently only a compiling scaffold; see [development status](docs/development-status.md).
+See the [browser README](celnav-browser/README.md) for the development server and local checks. The app is a scaffold, not a sight-reduction calculator.
 
 ## Rust prototype
 
-```bash
-cd celnav-rs
-cargo check
-```
-
-Rust is a later route. `anise` is installed and its local DE440s BSP load has been smoke-tested. The support kernels needed to develop the next stages are present, but the Rust solution is not yet a celestial-navigation engine: it still needs a documented time-scale, apparent-place, topocentric, and refraction pipeline. Do not treat it as a Skyfield replacement yet.
+See the [Rust README](celnav-rs/README.md) for the native kernel smoke test and WebAssembly build. Neither implements a navigation calculation; see [development status](docs/development-status.md) for what remains.
 
 ## About This Code
 
