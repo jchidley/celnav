@@ -15,7 +15,7 @@ Still needed before calling it a nautical-almanac oracle:
 
 ## TypeScript browser app: scaffold only
 
-`celnav-browser/` builds and imports Astronomy Engine. Its unit test verifies that the dependency loads; a Playwright/Chromium end-to-end test also starts the saved local Xaxero app with external executable scripts blocked. It contains none of the project’s application calculation, form, correction, or comparison logic yet.
+`celnav-browser/` builds the Vite starter app. A unit smoke test imports Astronomy Engine and checks that `MakeTime` is available; the app itself does not use the library yet. A separate Playwright/Chromium test starts the saved local Xaxero app and checks that it makes no external requests. The Vite app has no sight-reduction, form, correction, or comparison logic yet.
 
 Astronomy Engine is appropriate for a compact training/browser calculator. Its stated angular target is about one arcminute, so it must be compared against Skyfield—not treated as a high-precision JPL/SPK implementation.
 

@@ -37,4 +37,6 @@ bash download-assets.sh
 bash verify-assets.sh
 ```
 
-The verifier checks the local assets, runs Python and native Rust checks, builds and tests the TypeScript app, and runs the two Chromium smoke tests: loading the generated WASM probe and starting the local Xaxero capture without external requests. A successful run ends with `Asset and backend checks passed for <checkout>`. This is not validation of navigation calculations; see [development status](development-status.md).
+The verifier checks the local assets, lints the Python code, and checks that Skyfield can read the IERS data, Hipparcos catalogue, and JPL ephemeris. It does not run the Skyfield reference CLI. It checks Rust formatting and lint, runs the native kernel smoke test, builds and lints the TypeScript scaffold, and smoke-tests the Astronomy Engine import. Two Chromium smoke tests initialize the generated WASM probe and start the local Xaxero capture without external requests.
+
+A successful run ends with `Asset and backend checks passed for <checkout>`. This is not validation of navigation calculations; see [development status](development-status.md).

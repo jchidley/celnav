@@ -2,40 +2,19 @@
 
 Celestial navigation calculation workspace for building and checking browser/CLI apps.
 
-This repository is organised around three independent references:
+This repository has three tracks:
 
-- **Skyfield/JPL** in `reference-python/` as the high-precision truth generator.
-- **TypeScript + Astronomy Engine** in `celnav-browser/` as the practical browser app route.
+- **Skyfield/JPL** in `reference-python/` generates numerical reference values for testing; it is not a validated nautical almanac.
+- **TypeScript** in `celnav-browser/` is the browser app scaffold. A smoke test checks that Astronomy Engine loads.
 - **Rust** in `celnav-rs/` as an optional ANISE and WebAssembly experiment.
 
 Large data files are downloaded locally and are intentionally not committed. See the [documentation index](docs/index.md) for setup, reference data, implementation status, and the recovered sight forms.
 
-## Layout
+## Quick start
 
-```text
-data/ephemeris/       JPL BSP file (`de440s.bsp`); ignored by git
-data/skyfield/        IERS `finals2000A.all` time/Earth-rotation data; ignored by git
-data/stars/            Hipparcos star catalogue; ignored by git
-data/rust-kernels/     ANISE/SPICE Earth-orientation, time, and frame kernels; ignored by git
-docs/ho229/           Local Pub. 229 / HO 229 PDFs; ignored by git
-reference-python/     Skyfield reference scripts and uv environment
-celnav-browser/       Vite/React/TypeScript browser app
-celnav-rs/            Optional Rust prototype
-third_party/xaxero/   Local Xaxero HTML snapshots; ignored pending licence/source review
-```
+The Xaxero capture is a local comparator, not a project dependency or redistributable source. Do not copy its code into this project while the [licence conflict](docs/reference-data.md#xaxero-local-reference-capture) is unresolved.
 
-## Download local reference assets
-
-The Xaxero capture is a readable reference snapshot, not a dependency or a redistributable part of this MIT/Apache-licensed project. Its page claims GPLv3 but its footer says “All rights reserved” and no standalone source repository or licence file was found. Do not copy its code into this project without resolving that conflict with Xaxero.
-
-Follow the [WSL/Debian setup and verification guide](docs/development-environment.md) from the repository root. The asset download includes:
-
-- `de440s.bsp` to `data/ephemeris/` for Skyfield; about 32 MB.
-- IERS `finals2000A.all` to `data/skyfield/`, for UTC/UT1/TT handling; it is refreshed after 30 days.
-- Hipparcos `hip_main.dat` to `data/stars/`, for proper-motion-aware reference-star work; about 51 MB.
-- Pub. 229 / HO 229 PDF volumes 1–6 to `docs/ho229/`; about 39 MB total.
-- Xaxero reference HTML, its executable browser dependencies, manifest, icons, and logo to `third_party/xaxero/`. `cnavj-local.html` is rewritten to use the saved JavaScript and works without network access (with system-font fallbacks).
-- NAIF/ANISE Rust support kernels to `data/rust-kernels/`: Earth orientation (`.bpc`), leap seconds (`.tls`), and DE440-aligned frame/GM text kernels (`.tpc`).
+Follow the [WSL/Debian setup and verification guide](docs/development-environment.md) from the repository root to install dependencies and obtain the local assets. See [reference data](docs/reference-data.md) for file paths, sources, and refresh rules.
 
 ## Skyfield reference
 
